@@ -1,0 +1,56 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CaptionDub — AI/ML captioning, translation &amp; dubbing pipeline</title>
+<link rel="stylesheet" href="styles.css"></head><body>
+<header><div class="brand"><span class="mark">CC</span> CaptionDub
+<span class="domain">AI/ML · GenAI pipeline</span></div>
+<nav><span>ASR</span><span>NLP</span><span>TTS</span><span>Embeddings</span>
+<a href="/docs">API docs</a></nav></header>
+<main>
+<section class="hero">
+<p class="eyebrow">SPEECH-TO-TEXT → NLP TRANSLATION → NEURAL TTS</p>
+<h1>Paste any YouTube link.<br>Run the ML pipeline.</h1>
+<p class="sub">Whisper ASR captions with timestamps, LLM translation to English,
+a timed dubbed voice track — plus WER/confidence metrics, semantic search over
+the transcript, summary, chapters and sentiment.</p>
+<form id="job-form">
+<input id="url" type="url" required placeholder="https://www.youtube.com/watch?v=…"
+ value="https://www.youtube.com/watch?v=dQw4w9WgXcQ">
+<label class="toggle"><input type="checkbox" id="translate" checked> Translate (NLP)</label>
+<button type="submit" id="go">Run pipeline</button>
+</form>
+<details class="ref"><summary>Optional: reference transcript for WER scoring</summary>
+<textarea id="reference" rows="3" placeholder="Paste ground-truth transcript — WER = edit distance / reference words"></textarea></details>
+<p class="note" id="status">Zero-key demo mode included. Real models plug in via
+<code>faster-whisper</code>, <code>GEMINI_API_KEY</code>/<code>GROQ_API_KEY</code>,
+<code>edge-tts</code>. Only dub videos you own or have rights to.</p>
+</section>
+
+<section class="pipeline" id="pipeline" aria-label="ML pipeline stages"></section>
+
+<section id="result" hidden>
+<div class="result-head"><h2>Pipeline output</h2><span id="source" class="pill"></span></div>
+<div class="metrics" id="metrics"></div>
+<div class="grid2">
+<div class="panel"><h3>Summary <span class="tag">extractive NLP</span></h3><p id="summary"></p>
+<h3>Chapters <span class="tag">topic-shift split</span></h3><ul id="chapters" class="plain"></ul></div>
+<div class="panel"><h3>Sentiment <span class="tag">lexicon scorer</span></h3><p id="sentiment"></p>
+<h3>Semantic search <span class="tag">TF-IDF embeddings · cosine</span></h3>
+<form id="search-form"><input id="query" placeholder="Ask the transcript… e.g. download captions">
+<button type="submit">Search</button></form><ul id="hits" class="plain"></ul></div>
+</div>
+<h3 class="dl-head">Downloads</h3>
+<div class="downloads" id="downloads"></div>
+<table><thead><tr><th>Time</th><th>Original</th><th>English</th><th>Conf.</th></tr></thead>
+<tbody id="segments"></tbody></table>
+<div class="media"><div><h3>Dubbed audio <span class="tag">TTS</span></h3><audio id="audio" controls></audio></div>
+<div><h3>Dubbed video</h3><video id="video" controls playsinline></video></div></div>
+</section>
+
+<section class="models"><h2>Model registry</h2>
+<p class="sub small">Every stage, its model, and its honest zero-key fallback.
+Full API reference: <a href="/docs">/docs</a> (OpenAPI) · <code>GET /api/models</code> · <code>GET /api/pipeline</code></p>
+<div id="model-cards" class="model-cards"></div></section>
+</main>
+<footer>CaptionDub · AI/ML portfolio project · ASR → NLP → TTS → embeddings, timestamped end to end</footer>
+<script src="app.js"></script></body></html>

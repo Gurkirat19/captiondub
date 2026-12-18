@@ -1,0 +1,1 @@
+{"rewrites":[{"destination":"https://captiondub.onrender.com/api/:path*","source":"/api/:path*"}]}

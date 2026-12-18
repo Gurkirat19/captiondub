@@ -1,0 +1,97 @@
+{
+ "dataset": "data/eval_dataset.json (hand-written synthetic sample; smoke metrics only)",
+ "sentiment": {
+  "train_n": 42,
+  "test_n": 18,
+  "naive_bayes_trained": {
+   "accuracy": 0.6667,
+   "macro_f1": 0.6556,
+   "per_class": {
+    "negative": {
+     "precision": 0.5,
+     "recall": 1.0,
+     "f1": 0.6667
+    },
+    "neutral": {
+     "precision": 1.0,
+     "recall": 0.3333,
+     "f1": 0.5
+    },
+    "positive": {
+     "precision": 1.0,
+     "recall": 0.6667,
+     "f1": 0.8
+    }
+   },
+   "n": 18
+  },
+  "lexicon_baseline": {
+   "accuracy": 1.0,
+   "macro_f1": 1.0,
+   "per_class": {
+    "negative": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "neutral": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "positive": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    }
+   },
+   "n": 18
+  }
+ },
+ "retrieval_tfidf": {
+  "corpus_docs": 24,
+  "queries": 16,
+  "recall_at_1": 1.0,
+  "recall_at_3": 1.0,
+  "mrr_at_5": 1.0,
+  "vocab_size": 144
+ },
+ "wer_check": {
+  "pairs": 8,
+  "mean_wer": 0.3458,
+  "mean_word_accuracy": 0.6542
+ },
+ "confidence_calibration": {
+  "method": "simulated ASR errors (seed 42); error prob assumed to grow with |wpm-150|",
+  "n_segments": 200,
+  "pearson_r_confidence_vs_accuracy": 0.7054,
+  "mae_raw_confidence": 0.0877,
+  "mae_after_linear_calibration": 0.0774,
+  "calibration": {
+   "a": 0.8678,
+   "b": 0.1475
+  },
+  "bins": {
+   "0.6": {
+    "n": 35,
+    "mean_accuracy": 0.6897
+   },
+   "0.7": {
+    "n": 24,
+    "mean_accuracy": 0.7692
+   },
+   "0.8": {
+    "n": 60,
+    "mean_accuracy": 0.8318
+   },
+   "0.9": {
+    "n": 64,
+    "mean_accuracy": 0.9332
+   },
+   "1.0": {
+    "n": 17,
+    "mean_accuracy": 0.9951
+   }
+  }
+ }
+}

@@ -1,0 +1,9 @@
+fastapi>=0.110
+uvicorn>=0.29
+pydantic>=2
+# Optional, for live captions / real voice:
+# youtube-transcript-api
+# edge-tts
+# yt-dlp
+
+# faster-whisper  # Whisper ASR stage (or openai-whisper)
